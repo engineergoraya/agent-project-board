@@ -1,0 +1,67 @@
+# Publish the Obsidian vault as a website with Quartz → GitHub Pages (free for public repos).
+# Only vault/ is published, minus Obsidian settings, templates and lock files.
+name: publish-vault
+
+on:
+  push:
+    branches: [main]
+    paths: ["vault/**", ".github/workflows/publish-vault.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Refuse to publish anything that looks like a secret
+        run: |
+          if grep -rEn 'sk-or-v1-|AIza[0-9A-Za-z_-]{20}|AQ\.[0-9A-Za-z_-]{20}|[0-9]{8,10}:[A-Za-z0-9_-]{35}|ghp_[A-Za-z0-9]{20}' vault/; then
+            echo "::error::Possible secret in vault/ — not publishing."; exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          repository: jackyzha0/quartz
+          ref: v4
+          path: quartz
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Copy the public part of the vault into Quartz
+        run: |
+          rm -rf quartz/content && mkdir quartz/content
+          rsync -a --exclude '.obsidian' --exclude '.board.lock' --exclude 'templates' \
+                   --exclude '.trash' vault/ quartz/content/
+          cp vault/README.md quartz/content/index.md
+          sed -i 's|pageTitle: ".*"|pageTitle: "🗂️ Agent Project Board"|' quartz/quartz.config.ts
+          sed -i "s|baseUrl: \".*\"|baseUrl: \"${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}\"|" quartz/quartz.config.ts
+
+      - name: Build the site
+        working-directory: quartz
+        run: npm ci && npx quartz build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: quartz/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
