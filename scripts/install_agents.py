@@ -46,7 +46,7 @@ def install(agent: str) -> None:
                         "--description", f"{agent} agent for the Obsidian agent board"], check=True)
     config = yaml.safe_load((ROOT / "agents" / agent / "config.yaml").read_text()
                             .replace("__REPO__", str(ROOT)))
-    openrouter_model = env_value("OPENROUTER_MODEL") or "qwen/qwen3-coder:free"
+    openrouter_model = env_value("OPENROUTER_MODEL") or "nvidia/nemotron-3-ultra-550b-a55b:free"
     if env_value("OPENROUTER_API_KEY"):
         # OpenRouter free model first; the Gemini model becomes the first fallback.
         assert openrouter_model.endswith(":free"), "only :free OpenRouter models are allowed"
