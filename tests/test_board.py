@@ -98,3 +98,15 @@ def test_cli_and_dashboard(board, capsys):
     assert board.main(["check"]) == 0
     dash = board.DASHBOARD.read_text()
     assert "$0.00" in dash and "1,234 tokens" in dash
+
+
+def test_agents_cannot_approve_their_own_work(board):
+    task_id = make(board)
+    with pytest.raises(board.BoardError):
+        board.move(task_id, "planning", by="reviewer")         # not the reviewer's lane
+    with pytest.raises(board.BoardError):
+        board.move(task_id, "done", by="builder", force=True)  # force is human-only
+    board.move(task_id, "human_review", by="human", force=True)
+    with pytest.raises(board.BoardError):
+        board.move(task_id, "done", by="reviewer")             # only a human approves
+    board.move(task_id, "done", by="human")

@@ -73,6 +73,18 @@ TRANSITIONS = {
     "done":         set(),
 }
 
+# Who may move a task OUT of each stage. Agents can't approve their own work:
+# only a human can take a task out of Human Review. `--force` is reserved for humans.
+MOVERS = {
+    "spec":         {"builder", "human"},
+    "planning":     {"builder", "human"},
+    "questions":    {"builder", "dispatcher", "human"},   # an answer arrived (Telegram or note)
+    "building":     {"builder", "human"},
+    "review":       {"reviewer", "human"},
+    "human_review": {"human"},
+    "done":         {"human"},
+}
+
 AVATAR = {"builder": "🔨", "reviewer": "🦉", "human": "👤", "dispatcher": "⚙️"}
 
 SECTIONS = ["Spec", "Plan", "Questions & Answers", "Build Log", "Review", "Agent Thread"]
@@ -254,6 +266,11 @@ def move(task_id: str, to: str, by: str, note: str = "", force: bool = False) ->
         frm = meta["status"]
         if to == frm:
             raise BoardError(f"{meta['id']} is already in {STAGE[to]['lane']}")
+        if by not in MOVERS[frm]:
+            raise BoardError(f"{meta['id']}: {by} may not move a task out of {STAGE[frm]['lane']} "
+                             f"(allowed: {', '.join(sorted(MOVERS[frm]))})")
+        if force and by != "human":
+            raise BoardError("--force is only for humans")
         if not force and to not in TRANSITIONS[frm]:
             allowed = ", ".join(sorted(TRANSITIONS[frm])) or "nothing (final stage)"
             raise BoardError(f"{meta['id']}: {frm} → {to} is not allowed (allowed: {allowed})")
