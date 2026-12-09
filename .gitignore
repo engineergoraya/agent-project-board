@@ -1,0 +1,18 @@
+# secrets — never commit
+.env
+*.env
+!.env.example
+
+# runtime state
+vault/.board.lock
+vault/.locks/
+vault/.obsidian/workspace*.json
+vault/.obsidian/plugins/
+vault/.trash/
+orchestrator/runs/
+workspace/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.DS_Store

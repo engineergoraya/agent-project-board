@@ -1,0 +1,6 @@
+{
+  "attachmentFolderPath": "assets",
+  "newFileLocation": "folder",
+  "newFileFolderPath": "tasks",
+  "userIgnoreFilters": ["templates/"]
+}
