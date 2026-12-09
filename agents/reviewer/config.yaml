@@ -1,0 +1,45 @@
+# Hermes profile config for the "reviewer" agent.  Installed to ~/.hermes/profiles/reviewer/config.yaml
+# by scripts/install_agents.sh (which replaces __REPO__ with this repo's absolute path).
+# FREE MODELS ONLY. If OPENROUTER_API_KEY is set, the installer puts an OpenRouter ":free"
+# model first in the chain.
+
+model:
+  provider: gemini                 # Google AI Studio free tier (GEMINI_API_KEY)
+  default: gemini-3.5-flash
+
+# Tried in order when the current model is rate-limited (429), down (5xx) or returns junk.
+fallback_providers:
+  - provider: gemini
+    model: gemini-3.1-flash-lite   # separate free-tier quota
+  - provider: custom               # local Ollama on this Mac — always free, works offline
+    model: qwen3:8b
+    base_url: http://localhost:11434/v1
+
+# Our persona + procedure live in the repo, not in ~/.hermes.
+skills:
+  external_dirs:
+    - __REPO__/agents/reviewer/skills
+
+terminal:
+  backend: local
+  cwd: __REPO__                    # every command starts at the repo root (./board works)
+
+agent:
+  max_turns: 60                    # one stage should never need more
+  disabled_toolsets: [memory, web, browser, image_gen, tts, cronjob, delegation, kanban]
+
+# Runs are unattended, so no approval prompts — but these are ALWAYS blocked.
+approvals:
+  mode: "off"
+  deny:
+    - 'git push --force*'
+    - 'git push -f*'
+    - 'git push origin main*'
+    - 'git push * main'
+    - 'gh pr merge*'
+    - 'gh repo delete*'
+    - 'gh api *'
+    - 'sudo *'
+    - 'rm -rf /*'
+    - 'rm -rf ~*'
+    - '*curl*|*sh*'
