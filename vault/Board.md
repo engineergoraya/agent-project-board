@@ -18,7 +18,7 @@ kanban-plugin: board
 
 ## 🔨 Building (Agent)
 
-- [ ] [[TASK-001]] Add board-stats CLI command · 🔨 builder · iter 1
+- [ ] [[TASK-001]] Add board-stats CLI command · 🔨 builder · iter 1 · [PR](https://github.com/engineergoraya/agent-board-demo-target/pull/1)
 
 
 ## 🔍 Review (Agent)
