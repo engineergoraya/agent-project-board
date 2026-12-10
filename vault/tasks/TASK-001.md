@@ -1,11 +1,11 @@
 ---
 id: TASK-001
 title: Add board-stats CLI command
-status: human_review
-assignee: human
+status: review
+assignee: reviewer
 priority: high
 created: '2026-12-10T05:12:06'
-updated: '2026-12-10T05:22:35'
+updated: '2026-12-10T05:23:12'
 iteration: 1
 pr_url: https://github.com/engineergoraya/agent-board-demo-target/pull/1
 model_used: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free, gemini/gemini-3.5-flash,
@@ -20,6 +20,7 @@ history:
 - 2026-12-10T05:14:00 | questions → building | dispatcher
 - 2026-12-10T05:20:20 | building → review | builder
 - 2026-12-10T05:22:35 | review → human_review | reviewer
+- 2026-12-10T05:23:12 | human_review → review | human
 tags:
 - task
 ---
@@ -111,4 +112,5 @@ None
 - **2026-12-10 05:20** · ⚙️ **dispatcher** — ran 🔨 builder (BUILD) via Hermes · model `gemini/gemini-3.5-flash` · 1,066,281 tokens · 45 calls · $0.00 · 6.6 min · ok
 - **2026-12-10 05:22** · 🦉 **reviewer** — `🔍 Review (Agent)` → `👤 Human Review` — APPROVE — The board-stats implementation meets all spec requirements, is fully covered by new tests, and passes all checks.
 - **2026-12-10 05:22** · ⚙️ **dispatcher** — ran 🦉 reviewer (REVIEW) via Hermes · model `gemini/gemini-3.1-flash-lite` · 65,897 tokens · 6 calls · $0.00 · 1.9 min · ok
+- **2026-12-10 05:23** · 👤 **human** — `👤 Human Review` → `🔍 Review (Agent)` — (rehearsal) re-review with the improved reviewer skill
 
