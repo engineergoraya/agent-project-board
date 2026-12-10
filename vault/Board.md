@@ -18,11 +18,11 @@ kanban-plugin: board
 
 ## 🔨 Building (Agent)
 
-- [ ] [[TASK-001]] Add board-stats CLI command · 🔨 builder · iter 1 · [PR](https://github.com/engineergoraya/agent-board-demo-target/pull/1)
 
 
 ## 🔍 Review (Agent)
 
+- [ ] [[TASK-001]] Add board-stats CLI command · 🦉 reviewer · iter 1 · [PR](https://github.com/engineergoraya/agent-board-demo-target/pull/1)
 
 
 ## 👤 Human Review

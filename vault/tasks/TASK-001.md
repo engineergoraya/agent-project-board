@@ -1,11 +1,11 @@
 ---
 id: TASK-001
 title: Add board-stats CLI command
-status: building
-assignee: builder
+status: review
+assignee: reviewer
 priority: high
 created: '2026-12-10T05:12:06'
-updated: '2026-12-10T05:20:10'
+updated: '2026-12-10T05:20:20'
 iteration: 1
 pr_url: https://github.com/engineergoraya/agent-board-demo-target/pull/1
 model_used: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free
@@ -17,6 +17,7 @@ history:
 - 2026-12-10T05:12:13 | spec → planning | builder
 - 2026-12-10T05:13:39 | planning → questions | builder
 - 2026-12-10T05:14:00 | questions → building | dispatcher
+- 2026-12-10T05:20:20 | building → review | builder
 tags:
 - task
 ---
@@ -97,4 +98,5 @@ _(🦉 reviewer writes the verdict here)_
 - **2026-12-10 05:13** · ⚙️ **dispatcher** — 📨 questions sent to the human via the task note (answer there and tick `- [x] answered`)
 - **2026-12-10 05:13** · 👤 **human** — (rehearsal) answered in the note: accepted the Builder's defaults
 - **2026-12-10 05:14** · ⚙️ **dispatcher** — `❓ Questions` → `🔨 Building (Agent)` — Human answered the questions — back to the Builder
+- **2026-12-10 05:20** · 🔨 **builder** — `🔨 Building (Agent)` → `🔍 Review (Agent)` — PR ready for review: https://github.com/engineergoraya/agent-board-demo-target/pull/1
 
