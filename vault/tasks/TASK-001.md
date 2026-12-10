@@ -5,7 +5,7 @@ status: questions
 assignee: human
 priority: high
 created: '2026-12-10T05:12:06'
-updated: '2026-12-10T05:13:39'
+updated: '2026-12-10T05:13:56'
 iteration: 0
 pr_url: ''
 model_used: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free
@@ -74,13 +74,13 @@ Open questions
 ## Questions & Answers
 **Q1.** Should cycle time be measured until the task reaches **human_review** or until **done**?  — my default if no answer: human_review (matching board.py's cycle_minutes)
 
-**A1.**
+**A1.** human_review — that is when the agents' work is finished.
 
 **Q2.** Should the output be a plain-text table, or also offer `--json`?  — my default if no answer: plain-text table with optional `--json` flag
 
-**A2.**
+**A2.** Plain-text table by default, plus an optional `--json` flag.
 
-- [ ] answered
+- [x] answered
 
 ## Build Log
 _(🔨 builder logs branch, commits and the PR here)_
