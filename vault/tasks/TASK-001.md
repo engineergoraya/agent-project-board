@@ -1,11 +1,11 @@
 ---
 id: TASK-001
 title: Add board-stats CLI command
-status: spec
+status: planning
 assignee: builder
 priority: high
 created: '2026-12-10T05:12:06'
-updated: '2026-12-10T05:12:06'
+updated: '2026-12-10T05:12:13'
 iteration: 0
 pr_url: ''
 model_used: ''
@@ -14,6 +14,7 @@ cost_usd: 0
 escalated: false
 history:
 - 2026-12-10T05:12:06 | new → spec | human
+- 2026-12-10T05:12:13 | spec → planning | builder
 tags:
 - task
 ---
@@ -54,3 +55,5 @@ _(🦉 reviewer writes the verdict here)_
 
 ## Agent Thread
 - **2026-12-10 05:12** · 👤 **human** — Created task in `📝 Spec`
+- **2026-12-10 05:12** · 🔨 **builder** — `📝 Spec` → `🧭 Planning (Agent)` — Picked up the spec
+

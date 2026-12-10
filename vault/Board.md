@@ -6,11 +6,11 @@ kanban-plugin: board
 
 ## 📝 Spec
 
-- [ ] [[TASK-001]] Add board-stats CLI command · 🔨 builder
 
 
 ## 🧭 Planning (Agent)
 
+- [ ] [[TASK-001]] Add board-stats CLI command · 🔨 builder
 
 
 ## ❓ Questions
