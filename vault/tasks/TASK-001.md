@@ -1,12 +1,12 @@
 ---
 id: TASK-001
 title: Add board-stats CLI command
-status: questions
-assignee: human
+status: building
+assignee: builder
 priority: high
 created: '2026-12-10T05:12:06'
-updated: '2026-12-10T05:13:56'
-iteration: 0
+updated: '2026-12-10T05:14:00'
+iteration: 1
 pr_url: ''
 model_used: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free
 tokens_used: 364865
@@ -16,6 +16,7 @@ history:
 - 2026-12-10T05:12:06 | new → spec | human
 - 2026-12-10T05:12:13 | spec → planning | builder
 - 2026-12-10T05:13:39 | planning → questions | builder
+- 2026-12-10T05:14:00 | questions → building | dispatcher
 tags:
 - task
 ---
@@ -95,4 +96,5 @@ _(🦉 reviewer writes the verdict here)_
 - **2026-12-10 05:13** · ⚙️ **dispatcher** — ran 🔨 builder (PLAN) via Hermes · model `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` · 364,865 tokens · 21 calls · $0.00 · 1.6 min · ok
 - **2026-12-10 05:13** · ⚙️ **dispatcher** — 📨 questions sent to the human via the task note (answer there and tick `- [x] answered`)
 - **2026-12-10 05:13** · 👤 **human** — (rehearsal) answered in the note: accepted the Builder's defaults
+- **2026-12-10 05:14** · ⚙️ **dispatcher** — `❓ Questions` → `🔨 Building (Agent)` — Human answered the questions — back to the Builder
 

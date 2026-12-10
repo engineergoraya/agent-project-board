@@ -14,11 +14,11 @@ kanban-plugin: board
 
 ## ❓ Questions
 
-- [ ] [[TASK-001]] Add board-stats CLI command · 👤 human
 
 
 ## 🔨 Building (Agent)
 
+- [ ] [[TASK-001]] Add board-stats CLI command · 🔨 builder · iter 1
 
 
 ## 🔍 Review (Agent)
