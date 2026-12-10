@@ -5,7 +5,7 @@ status: planning
 assignee: builder
 priority: high
 created: '2026-12-10T05:12:06'
-updated: '2026-12-10T05:12:13'
+updated: '2026-12-10T05:13:31'
 iteration: 0
 pr_url: ''
 model_used: ''
@@ -42,7 +42,33 @@ Open questions
 - Should the output be a plain-text table, or also offer `--json`?
 
 ## Plan
-_(🔨 builder writes the plan here)_
+1. **Add `board-stats` subcommand to `src/boardtools/cli.py`**
+   - Add a new `cmd_stats(vault: Path) -> int` function that computes and prints the three statistics.
+   - Register the subcommand under the existing argument parser with `--vault` argument (default `Path("vault")`).
+
+2. **Implement statistics computation in `src/boardtools/vault.py` (or a new `stats.py` module)**
+   - `tasks_per_stage(tasks)`: return dict mapping each stage in `STAGES` order to count (include 0 counts).
+   - `tasks_per_agent(tasks)`: return dict mapping assignee (`builder`, `reviewer`, `human`) to count.
+   - `average_cycle_time(tasks)`: compute average minutes from assignment (`new`) to first arrival in `human_review` (per spec's open question, default to `human_review`); skip tasks that never reached `human_review`.
+
+3. **Add `--json` output option** (per open question, default to plain-text table, add `--json` flag).
+   - If `--json`, emit a JSON object with the three sections.
+   - Otherwise, print a readable plain-text table (similar style to `board.py`'s dashboard).
+
+4. **Unit tests in `tests/test_stats.py`**
+   - Test empty vault → all counts zero, cycle time `null`/`—`.
+   - Test vault with tasks in various stages, assignees.
+   - Test task with no history (should be excluded from cycle time).
+   - Test task that never reaches `human_review` (excluded from cycle time).
+   - Test `--json` output structure.
+
+5. **Run existing tests and linter**
+   - `python -m pytest -q` — all tests pass.
+   - `ruff check .` — no new lint errors.
+
+6. **Manual verification**
+   - Run `python -m boardtools board-stats --vault /path/to/real/vault` on the main repo's vault.
+   - Run on an empty temp vault.
 
 ## Questions & Answers
 _(open questions and the human's answers)_
