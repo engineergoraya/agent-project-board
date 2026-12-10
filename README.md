@@ -69,8 +69,8 @@ After **2** review rounds a task can't loop again: `board.py` escalates it to �
    - `.env` → symlink to this repo's `.env` (keys in one place, gitignored).
 2. **Dispatcher.** [`orchestrator/dispatch.py`](orchestrator/dispatch.py) loops over the task notes. For a task in an agent's lane it runs, for example:
    ```bash
-   hermes -p reviewer chat --oneshot -s board-reviewer -t file,terminal,skills \
-          -q "Use your board-reviewer skill. Task: TASK-001 …" --usage-file orchestrator/runs/….json
+   hermes -p reviewer --usage-file orchestrator/runs/….json \
+          chat --oneshot -s board-reviewer -t file,terminal,skills -q "Use your board-reviewer skill. Task: TASK-001 …"
    ```
    A per-task file lock stops two agents from working on one task at once. After the run it reads Hermes's usage report and writes the model, tokens and cost into the note.
 3. **Board access.** The agents use Hermes's `terminal` and `file` tools to run [`./board`](scripts/board.py) (`move`, `section`, `thread`, `set`, `show`). `board.py` enforces legal moves and who may make them, takes a lock, updates the note's frontmatter, appends the signed thread entry, re-renders `Board.md` + `Dashboard.md`, and makes the git commit.

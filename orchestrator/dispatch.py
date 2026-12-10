@@ -124,16 +124,29 @@ def record_usage(task_id: str, agent: str, step: str, usage_file: Path,
         board.git_commit(f"[{task_id}] usage: {agent} {step} {provider}/{model} {tokens} tokens")
 
 
-def run_agent(meta: dict, env: dict) -> None:
+def save_session_transcript(agent: str, usage_file: Path) -> None:
+    """Export the full Hermes session (every message + tool call) as markdown next to the run."""
+    try:
+        session_id = json.loads(usage_file.read_text()).get("session_id")
+    except (OSError, json.JSONDecodeError):
+        return
+    if session_id:
+        subprocess.run([HERMES, "-p", agent, "sessions", "export", "--format", "md",
+                        "--session-id", session_id, str(RUNS / "sessions")],
+                       capture_output=True, check=False)
+
+
+def run_agent(meta: dict, env: dict, attempt: int = 1) -> None:
     agent, skill, step = JOBS[meta["status"]]
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     RUNS.mkdir(parents=True, exist_ok=True)
-    usage_file = RUNS / f"{meta['id']}-{agent}-{step}-{stamp}.usage.json"
-    transcript = RUNS / f"{meta['id']}-{agent}-{step}-{stamp}.log"
-    cmd = [HERMES, "-p", agent, "chat", "--oneshot",
-           "-q", build_prompt(meta, step, skill),
-           "-s", skill, "-t", "file,terminal,skills",
-           "--usage-file", str(usage_file)]
+    name = f"{meta['id']}-{agent}-{step}-it{meta.get('iteration', 0)}-try{attempt}-{stamp}"
+    usage_file = RUNS / f"{name}.usage.json"
+    transcript = RUNS / f"{name}.log"
+    # `hermes -z` = one-shot: run the agent until it is done, print its final answer, exit.
+    cmd = [HERMES, "-p", agent, "--usage-file", str(usage_file),
+           "-t", "file,terminal,skills", "--skills", skill,
+           "-z", build_prompt(meta, step, skill)]
     log(f"▶ {meta['id']}: {board.AVATAR[agent]} {agent} {step}  (transcript: {transcript.name})")
     started = time.time()
     env = {**env, "BOARD_TASK": meta["id"]}
@@ -145,6 +158,7 @@ def run_agent(meta: dict, env: dict) -> None:
         except subprocess.TimeoutExpired:
             code = 124
     seconds = time.time() - started
+    save_session_transcript(agent, usage_file)
     record_usage(meta["id"], agent, step, usage_file, code, seconds)
     after, _ = board.read_task(meta["id"])
     log(f"■ {meta['id']}: {agent} finished in {seconds / 60:.1f} min, exit {code}, "
@@ -194,7 +208,7 @@ def tick(env: dict) -> bool:
             continue                                    # another agent is on this task
         try:
             attempts[key] = attempts.get(key, 0) + 1
-            run_agent(meta, env)
+            run_agent(meta, env, attempts[key])
             ran = True
             after, _ = board.read_task(meta["id"])
             if after["status"] == status and attempts[key] >= MAX_ATTEMPTS:

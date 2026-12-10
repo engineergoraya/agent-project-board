@@ -68,7 +68,7 @@ flowchart LR
 
 ## One stage change, step by step
 1. Dispatcher sees `TASK-001` has `status: review`.
-2. It takes the task lock and runs `hermes -p reviewer chat --oneshot -s board-reviewer -t file,terminal,skills -q "…TASK-001…" --usage-file runs/….json`.
+2. It takes the task lock and runs `hermes -p reviewer --usage-file runs/….json chat --oneshot -s board-reviewer -t file,terminal,skills -q "…TASK-001…"`.
 3. Hermes loads the reviewer's `SOUL.md` + skill, calls a free model, which uses the terminal tool:
    `gh pr diff 1` → `pytest` → `ruff` → writes the review → `./board section … Review` → `gh pr comment` → `./board move TASK-001 human_review --by reviewer --note "APPROVE …"`.
 4. `board.py` checks the reviewer may move out of 🔍 Review, updates the note, re-renders `Board.md`, commits `[TASK-001] Review → Human Review (reviewer)`.
