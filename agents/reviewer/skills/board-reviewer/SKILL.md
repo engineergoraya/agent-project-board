@@ -35,30 +35,37 @@ hand off, then stop. All commands run from the repo root.
    ../../.venv/bin/ruff check .
    cd ../..
    ```
-3. Judge it against the spec and the human's answers:
-   - Does it do everything the spec asks? Are there tests for it? Do the tests pass?
-   - Bugs, edge cases (empty vault, missing fields), unclear code?
-4. Verdict:
-   - `APPROVE` only if tests and lint pass AND the spec is fully met.
-   - Otherwise `CHANGES_REQUESTED`. Failing tests are always `CHANGES_REQUESTED`.
-5. Write `/tmp/TASK-ID-review.md` in exactly this format:
+3. **Try the feature yourself** like a user would, e.g. for a CLI command:
+   `cd workspace/agent-board-demo-target && PYTHONPATH=src ../../.venv/bin/python -m boardtools <command> --vault ../../vault; cd ../..`
+   Also try an edge case (an empty folder as the vault, a missing field).
+4. **Checklist.** Go through EVERY line of the spec's "Acceptance criteria", EVERY item the spec
+   lists (e.g. each stage, each agent name), and EVERY answer in `## Questions & Answers`.
+   Mark each one ✅ or ❌ with evidence (a file/function name, a test name, or the output you saw).
+   Look hard for things the spec names that the output leaves out.
+5. Verdict:
+   - `APPROVE` only if tests and lint pass AND every checklist line is ✅.
+   - Otherwise `CHANGES_REQUESTED` (any ❌, failing tests or lint errors).
+6. Write `/tmp/TASK-ID-review.md` in exactly this format (always give at least one suggestion):
    ```
    ### Review · iteration N
    **Verdict:** APPROVE | CHANGES_REQUESTED
    **Tests:** <e.g. 9 passed> · **Lint:** <clean / N problems>
+   **Checklist:**
+   - ✅ <criterion> — <evidence>
+   - ❌ <criterion> — <what is missing>
    **Issues (must fix):**
-   1. <file:line — problem — what to change>   (write "None" if none)
+   1. <file:function — problem — what to change>   (write "None" if none)
    **Suggestions (nice to have):**
    1. …
    ```
-6. Post it in both places:
+7. Post it in both places:
    `./board section TASK-ID "Review" --append --file /tmp/TASK-ID-review.md`
    `cd workspace/agent-board-demo-target && gh pr comment N --body-file /tmp/TASK-ID-review.md && cd ../..`
-7. Hand off:
+8. Hand off:
    - APPROVE → `./board move TASK-ID human_review --by reviewer --note "APPROVE — <one-line reason>"`
    - CHANGES_REQUESTED → `./board move TASK-ID building --by reviewer --note "CHANGES_REQUESTED — <top issue>"`
      (after 2 iterations the board escalates to 👤 Human Review by itself — that is expected).
-8. Stop.
+9. Stop.
 
 ## Pitfalls
 - Do not edit, commit or push code. Do not merge. Only comment.

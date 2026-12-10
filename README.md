@@ -187,6 +187,8 @@ Every agent run's token usage and model are logged in the task note (`model_used
 | A task doesn't move | Read the transcript in `orchestrator/runs/TASK-…log`. After 2 runs without progress the dispatcher stops and writes `⚠️ … a human needs to look` in the thread. Fix the cause, then run `make dispatch` again. |
 | `board.py: … may not move a task out of …` | Working as intended: each agent may only move tasks out of its own lanes. |
 | Board looks wrong in Obsidian | `make check`, then `make render` (Board.md is always rebuilt from the notes). |
+| `Gateway starting: deadline` (every agent run times out) | Hermes runs agents in a background gateway, and macOS blocks background apps from `~/Desktop`, `~/Documents` and `~/Downloads`. Keep the project in e.g. `~/Developer/`, then run `make agents` again. |
+| A free model gives a shallow review | Free tiers vary in strength. When OpenRouter's daily quota is used up, the Reviewer falls back to Gemini Flash-Lite. Run the final demo early in the day (fresh quota). |
 | `hermes: command not found` | `exec zsh` (the installer adds `~/.local/bin` to PATH). |
 | Homebrew builds Rust from source when installing `uv` | Use `pip3 install --user uv` instead. |
 | Telegram silent | `hermes -p builder gateway run` must be running; `TELEGRAM_ALLOWED_USERS` must contain your numeric id. |
