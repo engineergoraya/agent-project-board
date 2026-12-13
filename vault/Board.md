@@ -22,11 +22,11 @@ kanban-plugin: board
 
 ## 🔍 Review (Agent)
 
-- [ ] [[TASK-001]] Add board-stats CLI command · 🦉 reviewer · iter 1 · [PR](https://github.com/engineergoraya/agent-board-demo-target/pull/2)
 
 
 ## 👤 Human Review
 
+- [ ] [[TASK-001]] Add board-stats CLI command · 👤 human · iter 1 · [PR](https://github.com/engineergoraya/agent-board-demo-target/pull/2)
 
 
 ## ✅ Done
