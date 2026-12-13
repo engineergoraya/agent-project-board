@@ -8,8 +8,8 @@ created: '2026-12-13T06:20:04'
 updated: '2026-12-13T06:22:59'
 iteration: 0
 pr_url: ''
-model_used: ''
-tokens_used: 0
+model_used: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free
+tokens_used: 258970
 cost_usd: 0
 escalated: false
 history:
@@ -93,4 +93,5 @@ _(🦉 reviewer writes the verdict here)_
 - **2026-12-13 06:20** · 👤 **human** — Created task in `📝 Spec`
 - **2026-12-13 06:21** · 🔨 **builder** — `📝 Spec` → `🧭 Planning (Agent)` — Picked up the spec
 - **2026-12-13 06:22** · 🔨 **builder** — `🧭 Planning (Agent)` → `❓ Questions` — 2 question(s) for the human
+- **2026-12-13 06:23** · ⚙️ **dispatcher** — ran 🔨 builder (PLAN) via Hermes · model `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` · 258,970 tokens · 21 calls · $0.00 · 3.0 min · ok
 
