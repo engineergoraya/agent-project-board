@@ -26,7 +26,6 @@ kanban-plugin: board
 
 ## 👤 Human Review
 
-- [ ] [[TASK-001]] Add board-stats CLI command · 👤 human · iter 1 · [PR](https://github.com/engineergoraya/agent-board-demo-target/pull/1)
 
 
 ## ✅ Done
