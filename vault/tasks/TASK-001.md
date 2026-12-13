@@ -5,7 +5,7 @@ status: planning
 assignee: builder
 priority: high
 created: '2026-12-13T06:20:04'
-updated: '2026-12-13T06:22:54'
+updated: '2026-12-13T06:22:57'
 iteration: 0
 pr_url: ''
 model_used: ''
@@ -74,7 +74,13 @@ Open questions
    - Manual smoke test: `python -m boardtools board-stats --vault <test-vault>`
 
 ## Questions & Answers
-_(open questions and the human's answers)_
+**Q1.** Should cycle time be measured until the task reaches **human_review** or until **done**?  — my default if no answer: **human_review**
+**A1.**
+
+**Q2.** Should the output be a plain-text table, or also offer `--json`?  — my default if no answer: **plain-text table with optional `--json` flag**
+**A2.**
+
+- [ ] answered
 
 ## Build Log
 _(🔨 builder logs branch, commits and the PR here)_
