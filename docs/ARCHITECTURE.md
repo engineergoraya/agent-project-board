@@ -35,8 +35,8 @@ flowchart LR
 
     Human -- "writes spec · drags cards" --> Obsidian
     Notes -- "status changes" --> Dispatcher
-    Dispatcher -- "hermes -p builder chat --oneshot" --> Builder
-    Dispatcher -- "hermes -p reviewer chat --oneshot" --> Reviewer
+    Dispatcher -- "hermes -p builder -z" --> Builder
+    Dispatcher -- "hermes -p reviewer -z" --> Reviewer
     Builder -- "./board …" --> BoardPy
     Reviewer -- "./board …" --> BoardPy
     BoardPy -- "writes" --> Obsidian
@@ -60,7 +60,7 @@ flowchart LR
 | **`scripts/board.py`** | The only way the board changes. Checks legal moves + who may move, takes a file lock, updates the note, re-renders board + dashboard, `git commit`s. | LLMs decide *what*; deterministic code does *how*. Free models can't corrupt the board. |
 | **Hermes profiles** `builder`, `reviewer` | Two separate Hermes agents (`~/.hermes/profiles/<name>/`), each with its own `SOUL.md` persona, `config.yaml`, skill and sessions. Installed from `agents/` by `make agents`. | Distinct roles with distinct instructions. That's what makes the handoffs real. |
 | **Skills** (`agents/*/skills/*/SKILL.md`) | Hermes skill files: step-by-step procedure per stage with exact commands. | Small free models follow a clear recipe much better than a vague goal. |
-| **Dispatcher** (`orchestrator/dispatch.py`) | A loop: sync human drags → for each task, pick the agent for its lane → `hermes -p <agent> chat --oneshot -s <skill> --usage-file …` → log model/tokens/cost in the note. Per-task lock. | Hermes runs agents; something must decide *when*. Faster and more visible than Hermes cron (60 s tick). |
+| **Dispatcher** (`orchestrator/dispatch.py`) | A loop: sync human drags → for each task, pick the agent for its lane → `hermes -p <agent> --usage-file … --skills <skill> -z "…"` → log model/tokens/cost in the note. Per-task lock. | Hermes runs agents; something must decide *when*. Faster and more visible than Hermes cron (60 s tick). |
 | **Fallback chain** | Hermes `fallback_providers` in each profile: OpenRouter `:free` → Gemini free → Gemini Flash-Lite free → Ollama local. | Free tiers rate-limit. Hermes switches model on 429/5xx automatically; the note records which model ran. |
 | **Questions** | Builder moves the task to ❓ and writes questions; dispatcher sends them with `hermes send --to telegram`; your Telegram reply reaches the builder's Hermes gateway, which writes it into the note and ticks `- [x] answered`. No Telegram → you answer in the note. | Human-in-the-loop like the Notion keynote, without leaving the board. |
 | **Git history** | Every move = one commit `[TASK-001] Review → Human Review (reviewer)`. | Audit trail proving the agents did the handoffs themselves. |
@@ -68,7 +68,7 @@ flowchart LR
 
 ## One stage change, step by step
 1. Dispatcher sees `TASK-001` has `status: review`.
-2. It takes the task lock and runs `hermes -p reviewer --usage-file runs/….json chat --oneshot -s board-reviewer -t file,terminal,skills -q "…TASK-001…"`.
+2. It takes the task lock and runs `hermes -p reviewer --usage-file runs/….usage.json -t file,terminal,skills --skills board-reviewer -z "…TASK-001…"`.
 3. Hermes loads the reviewer's `SOUL.md` + skill, calls a free model, which uses the terminal tool:
    `gh pr diff 1` → `pytest` → `ruff` → writes the review → `./board section … Review` → `gh pr comment` → `./board move TASK-001 human_review --by reviewer --note "APPROVE …"`.
 4. `board.py` checks the reviewer may move out of 🔍 Review, updates the note, re-renders `Board.md`, commits `[TASK-001] Review → Human Review (reviewer)`.
@@ -78,4 +78,4 @@ flowchart LR
 ## Safety
 - Agents run unattended (`approvals.mode: off`), but each profile has **deny rules** Hermes enforces before anything runs: no force-push, no push to `main`, no `gh pr merge`, no `gh api`, no `sudo`, no `curl | sh`.
 - Only a human can move a task out of 👤 Human Review (enforced in `board.py`).
-- Keys live only in `.env` (gitignored); profiles symlink to it. The Pages build fails if anything key-shaped appears in the vault.
+- Keys live only in `.env` (gitignored); each profile gets a chmod-600 copy (macOS blocks the background gateway from following links into protected folders). The Pages build fails if anything key-shaped appears in the vault.

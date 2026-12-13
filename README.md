@@ -19,6 +19,8 @@ Total cost: $0.**
 - **Real work.** The Builder implements the task in a separate repo ([agent-board-demo-target](https://github.com/engineergoraya/agent-board-demo-target)) and opens a PR. The Reviewer runs the tests and posts its review on the PR.
 
 > 🌐 Hosted vault (Quartz on GitHub Pages): https://engineergoraya.github.io/agent-project-board/
+>
+> 📄 Presentation / write-up: [docs/Agent-Project-Board-Presentation.pdf](docs/Agent-Project-Board-Presentation.pdf) (source: `docs/presentation/`, rebuild with `docs/presentation/build.sh`). Screenshots of the real run: [docs/screenshots/](docs/screenshots/)
 
 
 ```mermaid
@@ -66,11 +68,11 @@ After **2** review rounds a task can't loop again: `board.py` escalates it to �
 1. **Profiles.** `make agents` runs [`scripts/install_agents.py`](scripts/install_agents.py), which creates two Hermes profiles (`hermes profile create builder|reviewer`). Each lives in `~/.hermes/profiles/<name>/` and gets:
    - `config.yaml` generated from [`agents/<name>/config.yaml`](agents/builder/config.yaml): free models + `fallback_providers`, toolsets, approval deny rules, `skills.external_dirs` pointing at this repo, terminal `cwd` = this repo;
    - `SOUL.md` → symlink to the persona in this repo;
-   - `.env` → symlink to this repo's `.env` (keys in one place, gitignored).
+   - `.env` → a **copy** of this repo's `.env` (chmod 600). It is a copy, not a link, because macOS blocks the background gateway from reading files under `~/Desktop`/`~/Documents`. Re-run `make agents` after editing `.env`.
 2. **Dispatcher.** [`orchestrator/dispatch.py`](orchestrator/dispatch.py) loops over the task notes. For a task in an agent's lane it runs, for example:
    ```bash
-   hermes -p reviewer --usage-file orchestrator/runs/….json \
-          chat --oneshot -s board-reviewer -t file,terminal,skills -q "Use your board-reviewer skill. Task: TASK-001 …"
+   hermes -p reviewer --usage-file /abs/path/orchestrator/runs/….usage.json \
+          -t file,terminal,skills --skills board-reviewer -z "Use your board-reviewer skill. Task: TASK-001 …"
    ```
    A per-task file lock stops two agents from working on one task at once. After the run it reads Hermes's usage report and writes the model, tokens and cost into the note.
 3. **Board access.** The agents use Hermes's `terminal` and `file` tools to run [`./board`](scripts/board.py) (`move`, `section`, `thread`, `set`, `show`). `board.py` enforces legal moves and who may make them, takes a lock, updates the note's frontmatter, appends the signed thread entry, re-renders `Board.md` + `Dashboard.md`, and makes the git commit.
@@ -91,6 +93,8 @@ All free:
 curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/v1.0.0/scripts/install.sh -o hermes-install.sh
 less hermes-install.sh                     # read it first
 bash hermes-install.sh --branch v1.0.0 --non-interactive --skip-browser --skip-computer-use --no-gateway-service
+# if the clone fails with HTTP 400, raise git's buffer for this one command:
+#   GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.postBuffer GIT_CONFIG_VALUE_0=524288000 bash hermes-install.sh …
 exec zsh && hermes --version               # → Hermes Agent v1.0.0
 
 # 2. This repo
@@ -155,7 +159,7 @@ agent-project-board/
 │   └── reset_target.py
 ├── specs/board-stats.md       # the spec for TASK-001
 ├── tests/                     # board rules + dispatcher (fake Hermes, no LLM)
-├── docs/                      # ARCHITECTURE · PRESENTATION_OUTLINE · SCREENSHOT_CHECKLIST
+├── docs/                      # ARCHITECTURE · PRESENTATION_OUTLINE · SCREENSHOT_CHECKLIST · presentation PDF + screenshots
 ├── .github/workflows/         # publish-vault.yml (Quartz → GitHub Pages)
 ├── Makefile  .env.example  .gitignore  requirements.txt
 ```

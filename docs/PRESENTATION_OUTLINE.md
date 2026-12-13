@@ -29,7 +29,7 @@ Table: role, lanes, tools, can't-do (from README). Rules: only a human approves;
 ### 5 · How they connect through Hermes
 Screens: **A5** (profiles + fallback check), **A6** (SKILL.md).
 - Each agent is a **Hermes profile** (own config, `SOUL.md` persona, skill, sessions)
-- The dispatcher runs `hermes -p builder chat --oneshot -s board-builder -t file,terminal,skills …`
+- The dispatcher runs `hermes -p builder --usage-file … -t file,terminal,skills --skills board-builder -z "…"`
 - Agents use Hermes's terminal tool to run `./board move …` and `gh pr create` / `gh pr diff`
 - `board.py` = lock + rules + re-render + git commit. "The LLM decides what; code does how."
 

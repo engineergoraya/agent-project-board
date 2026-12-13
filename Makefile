@@ -28,7 +28,7 @@ doctor: ## check Hermes, both agents' free-model fallback chains, gh and ollama
 
 # ── quality ──────────────────────────────────────────────────────────────────
 test: ## run the unit tests
-	$(PY) -m pytest -q
+	$(PY) -m pytest -q tests
 
 lint: ## lint with ruff
 	.venv/bin/ruff check .
