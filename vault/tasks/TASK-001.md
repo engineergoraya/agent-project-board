@@ -5,7 +5,7 @@ status: planning
 assignee: builder
 priority: high
 created: '2026-12-13T06:20:04'
-updated: '2026-12-13T06:21:22'
+updated: '2026-12-13T06:22:54'
 iteration: 0
 pr_url: ''
 model_used: ''
@@ -42,7 +42,36 @@ Open questions
 - Should the output be a plain-text table, or also offer `--json`?
 
 ## Plan
-_(🔨 builder writes the plan here)_
+### Plan
+
+1. **Add `board-stats` subcommand to `src/boardtools/cli.py`**
+   - Add `--vault` argument (default `Path("vault")`) matching `list` command
+   - Add `--json` flag for JSON output (answers open question #2)
+   - Implement `cmd_stats(vault: Path, json_output: bool) -> int`
+
+2. **Implement statistics computation in `src/boardtools/vault.py` (or new `stats.py`)**
+   - `compute_stage_counts(tasks: list[Task]) -> dict[str, int]` — all 7 stages in order, zero-filled
+   - `compute_assignee_counts(tasks: list[Task]) -> dict[str, int]` — builder, reviewer, human
+   - `compute_avg_cycle_time(tasks: list[Task], until_stage: str) -> float | None`
+     - Only tasks with at least one history entry and that reached `until_stage`
+     - Cycle time = timestamp of first transition INTO `until_stage` minus timestamp of FIRST history entry
+     - Average over all such tasks; return `None` if no qualifying tasks
+
+3. **Wire the CLI command**
+   - In `main()`, add the `board-stats` subparser and dispatch to `cmd_stats`
+   - Pass the `--json` flag through
+
+4. **Add unit tests in `tests/test_stats.py`**
+   - Test all three statistics on a populated vault
+   - Test empty vault (all zeros, `None` for cycle time)
+   - Test task with no history (excluded from cycle time)
+   - Test task that never reached the terminal stage (excluded from cycle time)
+   - Test JSON output format
+
+5. **Verify**
+   - Run `python -m pytest -q` — all tests pass
+   - Run `../../.venv/bin/ruff check .` — clean
+   - Manual smoke test: `python -m boardtools board-stats --vault <test-vault>`
 
 ## Questions & Answers
 _(open questions and the human's answers)_
