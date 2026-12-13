@@ -1,12 +1,12 @@
 ---
 id: TASK-001
 title: Add board-stats CLI command
-status: questions
-assignee: human
+status: building
+assignee: builder
 priority: high
 created: '2026-12-13T06:20:04'
-updated: '2026-12-13T06:22:59'
-iteration: 0
+updated: '2026-12-13T06:35:50'
+iteration: 1
 pr_url: ''
 model_used: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free
 tokens_used: 258970
@@ -16,6 +16,7 @@ history:
 - 2026-12-13T06:20:04 | new → spec | human
 - 2026-12-13T06:21:22 | spec → planning | builder
 - 2026-12-13T06:22:59 | planning → questions | builder
+- 2026-12-13T06:35:50 | questions → building | dispatcher
 tags:
 - task
 ---
@@ -77,11 +78,11 @@ Open questions
 ## Questions & Answers
 **Q1.** Should cycle time be measured until the task reaches **human_review** or until **done**?  — my default if no answer: **human_review**
 **A1.**
-
+human_review, because that is when the agents' work is finished.
 **Q2.** Should the output be a plain-text table, or also offer `--json`?  — my default if no answer: **plain-text table with optional `--json` flag**
 **A2.**
-
-- [ ] answered
+Plain-text table by default, plus an optional --json flag.
+- [x] answered
 
 ## Build Log
 _(🔨 builder logs branch, commits and the PR here)_
@@ -95,4 +96,5 @@ _(🦉 reviewer writes the verdict here)_
 - **2026-12-13 06:22** · 🔨 **builder** — `🧭 Planning (Agent)` → `❓ Questions` — 2 question(s) for the human
 - **2026-12-13 06:23** · ⚙️ **dispatcher** — ran 🔨 builder (PLAN) via Hermes · model `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` · 258,970 tokens · 21 calls · $0.00 · 3.0 min · ok
 - **2026-12-13 06:23** · ⚙️ **dispatcher** — 📨 questions sent to the human via the task note (answer there and tick `- [x] answered`)
+- **2026-12-13 06:35** · ⚙️ **dispatcher** — `❓ Questions` → `🔨 Building (Agent)` — Human answered the questions — back to the Builder
 
