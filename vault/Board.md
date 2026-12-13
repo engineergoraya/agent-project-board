@@ -10,11 +10,11 @@ kanban-plugin: board
 
 ## 🧭 Planning (Agent)
 
-- [ ] [[TASK-001]] Add board-stats CLI command · 🔨 builder
 
 
 ## ❓ Questions
 
+- [ ] [[TASK-001]] Add board-stats CLI command · 👤 human
 
 
 ## 🔨 Building (Agent)
