@@ -5,7 +5,7 @@ status: review
 assignee: reviewer
 priority: high
 created: '2026-12-13T06:20:04'
-updated: '2026-12-13T06:40:17'
+updated: '2026-12-13T06:41:12'
 iteration: 1
 pr_url: https://github.com/engineergoraya/agent-board-demo-target/pull/2
 model_used: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free
@@ -89,7 +89,21 @@ Plain-text table by default, plus an optional --json flag.
 - Iteration 1: branch task/TASK-001-board-stats, commit 807ed12, tests 17 passed, PR https://github.com/engineergoraya/agent-board-demo-target/pull/2
 
 ## Review
-_(🦉 reviewer writes the verdict here)_
+### Review · iteration 1
+**Verdict:** APPROVE
+**Tests:** 17 passed · **Lint:** clean
+**Checklist:**
+- ✅ `python -m boardtools board-stats --vault <path>` works on real vault and empty vault — Verified via CLI smoke test on `vault` & `/tmp/empty-vault` and `test_board_stats_empty_vault`.
+- ✅ Unit tests for all three numbers, including empty vault and task with no history — Verified in `tests/test_stats.py` (`test_compute_stage_counts`, `test_compute_assignee_counts`, `test_compute_avg_cycle_time_*`).
+- ✅ Existing tests and `ruff check .` still pass — 17 unit tests passed in 0.03s, `ruff check .` returned clean.
+- ✅ Cycle time measured until `human_review` — Implemented in `src/boardtools/stats.py:38` with default `until_stage="human_review"`.
+- ✅ Plain-text table by default with optional `--json` flag — Implemented in `src/boardtools/cli.py` and verified via `--json` flag.
+
+**Issues (must fix):**
+1. None
+
+**Suggestions (nice to have):**
+1. Add a docstring to `cmd_stats` in `src/boardtools/cli.py` for consistency with `cmd_list`.
 
 ## Agent Thread
 - **2026-12-13 06:20** · 👤 **human** — Created task in `📝 Spec`
