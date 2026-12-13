@@ -1,11 +1,11 @@
 ---
 id: TASK-001
 title: Add board-stats CLI command
-status: human_review
+status: done
 assignee: human
 priority: high
 created: '2026-12-13T06:20:04'
-updated: '2026-12-13T06:41:14'
+updated: '2026-12-13T21:22:50'
 iteration: 1
 pr_url: https://github.com/engineergoraya/agent-board-demo-target/pull/2
 model_used: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free, gemini/gemini-3.1-flash-lite
@@ -19,6 +19,7 @@ history:
 - 2026-12-13T06:35:50 | questions → building | dispatcher
 - 2026-12-13T06:40:17 | building → review | builder
 - 2026-12-13T06:41:14 | review → human_review | reviewer
+- 2026-12-13T21:22:50 | human_review → done | human
 tags:
 - task
 ---
@@ -117,4 +118,5 @@ Plain-text table by default, plus an optional --json flag.
 - **2026-12-13 06:40** · ⚙️ **dispatcher** — ran 🔨 builder (BUILD) via Hermes · model `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` · 588,054 tokens · 32 calls · $0.00 · 4.5 min · ok
 - **2026-12-13 06:41** · 🦉 **reviewer** — `🔍 Review (Agent)` → `👤 Human Review` — APPROVE — All acceptance criteria met, tests and lint pass
 - **2026-12-13 06:41** · ⚙️ **dispatcher** — ran 🦉 reviewer (REVIEW) via Hermes · model `gemini/gemini-3.1-flash-lite` · 125,254 tokens · 9 calls · $0.00 · 0.9 min · ok
+- **2026-12-13 21:22** · 👤 **human** — `👤 Human Review` → `✅ Done` — PR merged, task complete
 
