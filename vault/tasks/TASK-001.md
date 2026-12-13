@@ -94,4 +94,5 @@ _(🦉 reviewer writes the verdict here)_
 - **2026-12-13 06:21** · 🔨 **builder** — `📝 Spec` → `🧭 Planning (Agent)` — Picked up the spec
 - **2026-12-13 06:22** · 🔨 **builder** — `🧭 Planning (Agent)` → `❓ Questions` — 2 question(s) for the human
 - **2026-12-13 06:23** · ⚙️ **dispatcher** — ran 🔨 builder (PLAN) via Hermes · model `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` · 258,970 tokens · 21 calls · $0.00 · 3.0 min · ok
+- **2026-12-13 06:23** · ⚙️ **dispatcher** — 📨 questions sent to the human via the task note (answer there and tick `- [x] answered`)
 
